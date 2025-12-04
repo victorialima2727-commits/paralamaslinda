@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lugares que quiero vivir con vos</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: #f7dce8;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    h1 {
+        font-family: 'Fraunces', serif;
+        text-align: center;
+        font-size: clamp(2rem, 6vw, 2.8rem);
+        margin: 25px 10px;
+        color: #000;
+        padding: 0 10px;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px 15px;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    @media (min-width: 600px) {
+        .container {
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 900px;
+        }
+    }
+
+    @media (min-width: 900px) {
+        .container {
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 1100px;
+        }
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+        transform: scale(1.03);
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+    .place-title {
+        font-size: 1.3rem;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #000;
+    }
+
+    .phrase {
+        margin-top: 5px;
+        font-size: 1rem;
+        font-weight: bold;
+        color: #333;
+        line-height: 1.3;
+        padding: 0 5px;
+    }
+
+    /* Ajustes específicos para pantallas muy pequeñas */
+    @media (max-width: 450px) {
+        .card img {
+            height: 160px;
+        }
+        .place-title {
+            font-size: 1.1rem;
+        }
+        .phrase {
+            font-size: 0.95rem;
+        }
+    }
+
+    /* ⭐ BOTÓN SIGUIENTE — estilo formal 3D */
+    .btn-siguiente {
+        margin: 35px auto 50px;
+        padding: 16px 45px;
+        font-family: 'Fraunces', serif;
+        font-size: 1.4rem;
+        letter-spacing: 1px;
+
+        background: #ffffff;
+        color: #000;
+        border: 2px solid #e2e2e2;
+        border-radius: 12px;
+
+        text-decoration: none;
+        display: inline-block;
+        cursor: pointer;
+
+        /* ⭐ Sombra 3D */
+        box-shadow: 0px 6px 0px #bfbfbf;
+
+        transition: 0.15s ease-in-out;
+    }
+
+    .btn-siguiente:active {
+        transform: translateY(6px);
+        box-shadow: 0px 0px 0px #bfbfbf;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>lugares donde quiero amarte</h1>
+
+<div class="container">
+
+    <div class="card">
+        <img src="napoles.jpg" alt="Nápoles">
+        <div class="place-title">Nápoles, Italia</div>
+        <p class="phrase">“No hay mejor lugar que el sur para comer y amarse”</p>
+    </div>
+
+    <div class="card">
+        <img src="sur.jpg" alt="Sur Argentino">
+        <div class="place-title">Sur Argentino</div>
+        <p class="phrase">“Ni la nieve podría congelarme con el calor que me das”</p>
+    </div>
+
+    <div class="card">
+        <img src="españa.jpg" alt="España">
+        <div class="place-title">España</div>
+        <p class="phrase">“Quiero ir a España para tomar mucho vino con vos”</p>
+    </div>
+
+    <div class="card">
+        <img src="caribe.jpg" alt="Caribe">
+        <div class="place-title">El Caribe</div>
+        <p class="phrase">“Aunque no creo que el sol sea tan intenso como nuestro amor”</p>
+    </div>
+
+    <div class="card">
+        <img src="egipto.jpg" alt="Egipto">
+        <div class="place-title">Egipto</div>
+        <p class="phrase">“A ver si podemos construir un imperio juntas”</p>
+    </div>
+
+    <div class="card">
+        <img src="brasil.jpg" alt="Brasil">
+        <div class="place-title">Brasil</div>
+        <p class="phrase">“igual entre tanta gente nos volveríamos a encontrar”</p>
+    </div>
+
+    <div class="card">
+        <img src="suiza.jpg" alt="Suiza">
+        <div class="place-title">Suiza</div>
+        <p class="phrase">“Para comer chocolate, aunque no hay nada más dulce que yo”</p>
+    </div>
+
+    <div class="card">
+        <img src="uruguay.jpg" alt="Uruguay">
+        <div class="place-title">Nuestra tierra: Uruguay</div>
+        <p class="phrase">“Quiero recorrer nuestra propia tierra, donde empezó todo”</p>
+    </div>
+
+</div>
+
+<!-- ⭐ BOTÓN QUE AHORA SE VE PERFECTO -->
+<a href="promesas.html" class="btn-siguiente">Siguiente</a>
+
+</body>
+</html>
+

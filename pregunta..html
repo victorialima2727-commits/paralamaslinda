@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Final — Jazmín</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Fraunces:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose:#f7d5e8;
+    --accent:#7a1c47;
+    --card:#fffaf6;
+  }
+  html,body{height:100%;margin:0;font-family:Inter, "Fraunces", system-ui, sans-serif;background:linear-gradient(180deg,#fdeff6 0%, #f7d5e8 50%, #fff 100%);-webkit-font-smoothing:antialiased;}
+  .wrap{
+    min-height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    padding:28px;
+    box-sizing:border-box;
+  }
+
+  /* jazmín */
+  .jazmin {
+    width: min(360px, 70vw);
+    max-width: 420px;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(122,28,71,0.12);
+    transition: transform .28s cubic-bezier(.2,.9,.3,1), filter .28s;
+    cursor: pointer;
+    will-change: transform;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.6), transparent 30%);
+    border: 6px solid rgba(255,255,255,0.6);
+  }
+  .jazmin:active{ transform: translateY(6px) scale(.995); filter:brightness(.98); }
+
+  .caption{
+    margin-top:18px;
+    color:var(--accent);
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+    text-align:center;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  /* modal/cartel */
+  .overlay{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(10,10,10,0.38);
+    backdrop-filter: blur(6px) saturate(1.05);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity .25s ease;
+    z-index:40;
+  }
+  .overlay.show{ opacity:1; pointer-events:auto; }
+
+  .card{
+    width: min(92%, 520px);
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    transform: translateY(12px) scale(.98);
+    transition: transform .28s cubic-bezier(.2,.9,.3,1), opacity .22s;
+    text-align:center;
+  }
+  .overlay.show .card{ transform: translateY(0) scale(1); }
+
+  .message{
+    color: #3b1b2d;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+    line-height:1.6;
+    margin-bottom: 18px;
+  }
+
+  .message .accent{
+    display:block;
+    margin-top:10px;
+    font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+    font-weight:700;
+    color:var(--accent);
+  }
+
+  .close-btn{
+    background:#fff;
+    border:2px solid #f2d6e2;
+    padding:10px 18px;
+    border-radius:10px;
+    font-weight:600;
+    color:var(--accent);
+    box-shadow: 0 6px 0 #d6a8bd;
+    cursor:pointer;
+    transition: transform .12s;
+  }
+  .close-btn:active{ transform: translateY(4px); box-shadow: none; }
+
+  /* small helper for accessibility focus */
+  .close-btn:focus{ outline:3px solid rgba(122,28,71,0.12); outline-offset:3px; }
+
+  @media (max-width:420px){
+    .card{ padding:18px 14px; border-radius:12px; }
+    .message{ font-size:1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- imagen del jazmín: reemplaza por tu archivo o ruta -->
+  <img src="jazmin.png" alt="Jazmín" class="jazmin" id="jazminBtn" role="button" aria-haspopup="dialog" aria-label="Tocar para una sorpresa romántica">
+
+  <div class="caption"> Si queres llegar al final, toca las flores</div>
+</div>
+
+<!-- cartel modal -->
+<div class="overlay" id="overlay" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="card" role="document">
+    <div class="message" id="msg">
+      Ya sabes mi pregunta...
+      <span class="accent">¿Algún día sabré tu respuesta?</span>
+    </div>
+    <button class="close-btn" id="closeBtn">Cerrar</button>
+  </div>
+</div>
+
+<script>
+  (function(){
+    const jazmin = document.getElementById('jazminBtn');
+    const overlay = document.getElementById('overlay');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // abrir modal al tocar/click
+    function abrir(){
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden','false');
+      closeBtn.focus();
+    }
+
+    // cerrar modal
+    function cerrar(){
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden','true');
+      jazmin.focus();
+    }
+
+    // toque / click friendly
+    jazmin.addEventListener('click', abrir);
+    jazmin.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+
+    closeBtn.addEventListener('click', cerrar);
+    closeBtn.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cerrar(); } });
+
+    // cerrar tocando fuera del card
+    overlay.addEventListener('click', (e)=>{
+      if(e.target === overlay) cerrar();
+    });
+
+    // cerrar con Escape
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') cerrar(); });
+
+    // pequeño 'pop' cuando se toca el jazmín (animación)
+    jazmin.addEventListener('pointerdown', ()=> jazmin.style.transform = 'translateY(6px) scale(.995)');
+    jazmin.addEventListener('pointerup', ()=> jazmin.style.transform = '');
+    jazmin.addEventListener('pointercancel', ()=> jazmin.style.transform = '');
+
+  })();
+</script>
+
+</body>
+</html>

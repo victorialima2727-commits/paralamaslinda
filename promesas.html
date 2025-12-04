@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nuestras Promesas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;700&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(#f9cfe0, #f7d5e8, #f9e7ef);
+        font-family: 'Fraunces', serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    h1 {
+        font-family: 'Parisienne', cursive;
+        font-size: clamp(2.4rem, 8vw, 4rem); /* más flexible en celular */
+        text-align: center;
+        margin: 30px 0 20px;
+        color: #7a1c47;
+        text-shadow: 0 2px 4px #0002;
+        padding: 0 10px;
+    }
+
+    .promesas-container {
+        width: min(850px, 92%);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .nota {
+        background: #fffdf7;
+        padding: clamp(16px, 4vw, 26px); /* ajuste perfecto en móvil */
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        font-size: clamp(1rem, 4vw, 1.2rem); /* texto responsive */
+        line-height: 1.55;
+        border-left: 6px solid #d88aaa;
+        position: relative;
+        transform: rotate(-1deg);
+        animation: aparecer 0.6s ease both;
+    }
+
+    .nota:nth-child(even) {
+        transform: rotate(1.3deg);
+        border-left-color: #c96f95;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: translateY(20px) rotate(0deg); }
+        to { opacity: 1; }
+    }
+
+    /* BOTÓN SIGUIENTE RESPONSIVE */
+    .btn-siguiente {
+        margin: 20px auto 45px;
+        padding: clamp(12px, 3.5vw, 16px) clamp(26px, 6vw, 34px);
+        font-size: clamp(1.1rem, 4vw, 1.4rem);
+        background: #fff;
+        border: 2px solid #e4b6c9;
+        border-radius: 12px;
+        color: #7a1c47;
+        font-family: 'Fraunces', serif;
+        text-decoration: none;
+        box-shadow: 0 5px 0 #c89aaa;
+        transition: 0.2s ease;
+        display: inline-block;
+    }
+
+    .btn-siguiente:active {
+        transform: translateY(5px);
+        box-shadow: 0 0 0 #c89aaa;
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1>Nuestras promesas</h1>
+
+<div class="promesas-container">
+
+    <div class="nota">Prometo elegirte cada día, incluso en los días difíciles.</div>
+
+    <div class="nota">Prometo escucharte, incluso cuando tus silencios hablen más que tus palabras.</div>
+
+    <div class="nota">Prometo cuidarte, con alma y vida si es necesario.</div>
+
+    <div class="nota">Prometo seguir enamorándome de cada versión que seas, incluso de las que todavía no conocés.</div>
+
+    <div class="nota">Prometo apoyarte en cada sueño, incluso en los que te den miedo.</div>
+
+    <div class="nota">Prometo construir a tu lado un hogar donde siempre quieras quedarte.</div>
+
+    <div class="nota">Prometo hacerte reír incluso cuando el mundo te pese demasiado.</div>
+
+    <div class="nota">Prometo abrazarte fuerte, hasta que tus sentidos vuelvan a sentirse en paz.</div>
+
+    <div class="nota">Prometo ser tu lugar seguro, tu calma, tu abrazo favorito y tu fuego.</div>
+
+    <div class="nota">Prometo amarte en este y en cada día, porque esa es mi condición de ser.</div>
+
+</div>
+
+<a href="pregunta..html" class="btn-siguiente">Siguiente</a>
+
+</body>
+</html>

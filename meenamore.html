@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>20 cosas que me enamoran de vos</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffb9dd;
+    font-family: 'Special Elite', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.3rem);
+    margin-top: 25px;
+    color: #000;
+    letter-spacing: 2px;
+  }
+
+  /* CUADRITOS */
+  .grid {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+    gap: 15px;
+    width: 90%;
+    max-width: 500px;
+  }
+
+  .numero {
+    background: #fff;
+    padding: 18px;
+    font-size: 1.4rem;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    user-select: none;
+    transition: 0.15s ease;
+  }
+
+  .numero:active {
+    transform: translateY(4px);
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.20);
+  }
+
+  /* CUADRO EMERGENTE */
+  .popup {
+    position: fixed;
+    bottom: 20px;
+    width: 80%;
+    max-width: 450px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.35);
+    font-size: 1.2rem;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* BOTÓN SIGUIENTE estilo profesional */
+  .btn-siguiente {
+    margin-top: 40px;
+    padding: 14px 38px;
+    font-family: 'Special Elite', monospace;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+
+    background: #ffffff;
+    color: #000;
+    border: 2px solid #e2e2e2;
+    border-radius: 10px;
+
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+
+    box-shadow: 0px 6px 0px #bfbfbf;
+    transition: 0.15s ease-in-out;
+  }
+
+  .btn-siguiente:active {
+    transform: translateY(6px);
+    box-shadow: 0px 0px 0px #bfbfbf;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>20 COSAS QUE ME ENAMORAN DE VOS</h1>
+
+<!-- GRID DE NUMERITOS -->
+<div class="grid">
+  <div class="numero" onclick="show(1)">1</div>
+  <div class="numero" onclick="show(2)">2</div>
+  <div class="numero" onclick="show(3)">3</div>
+  <div class="numero" onclick="show(4)">4</div>
+  <div class="numero" onclick="show(5)">5</div>
+  <div class="numero" onclick="show(6)">6</div>
+  <div class="numero" onclick="show(7)">7</div>
+  <div class="numero" onclick="show(8)">8</div>
+  <div class="numero" onclick="show(9)">9</div>
+  <div class="numero" onclick="show(10)">10</div>
+  <div class="numero" onclick="show(11)">11</div>
+  <div class="numero" onclick="show(12)">12</div>
+  <div class="numero" onclick="show(13)">13</div>
+  <div class="numero" onclick="show(14)">14</div>
+  <div class="numero" onclick="show(15)">15</div>
+  <div class="numero" onclick="show(16)">16</div>
+  <div class="numero" onclick="show(17)">17</div>
+  <div class="numero" onclick="show(18)">18</div>
+  <div class="numero" onclick="show(19)">19</div>
+  <div class="numero" onclick="show(20)">20</div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup"></div>
+
+<!-- LINK SIGUIENTE -->
+<a href="canciones.html" class="btn-siguiente">Siguiente</a>
+
+<script>
+  const frases = {
+    1: "La forma intensa en la que querés, que me hace sentir elegida.",
+    2: "La confianza que me das, porque puedo hablar sin miedo a ser juzgada.",
+    3: "Tu fortaleza para enfrentar lo difícil, que admiro muchísimo.",
+    4: "El amor grande que le tenés a los tuyos, tan parecido al mío.",
+    5: "La paciencia que me tenés, incluso cuando ni yo me entiendo.",
+    6: "Cómo aceptás mis defectos sin querer cambiarme.",
+    7: "Cómo me escuchás con atención real.",
+    8: "La paz que me das cuando estoy en caos.",
+    9: "Que me mostraste una forma nueva de querer.",
+    10: "Me hacés querer ser mejor.",
+    11: "Tu sonrisa, que quiero cuidar para siempre.",
+    12: "Tus labios que dan los mejores besos del mundo.",
+    13: "Tus manos, que miman y se sienten a hogar.",
+    14: "Tu voz, que me calma sin esfuerzo.",
+    15: "Tus ojos, llenos de intensidad y amor.",
+    16: "Las conversaciones contigo.",
+    17: "Tu manera de reírte tan fácil.",
+    18: "Tu intensidad, que es un privilegio para mí.",
+    19: "Tu pelo, lacio o con rulos… pero los rulitos me matan.",
+    20: "A mí me volvió loca tu forma de ser."
+  };
+
+  function show(num) {
+    const popup = document.getElementById("popup");
+    popup.innerText = frases[num];
+    popup.style.display = "block";
+
+    setTimeout(() => {
+      popup.style.display = "none";
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>

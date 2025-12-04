@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>La música es mejor cuando estoy amándote</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: #f7dce8;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-family: 'Fraunces', serif;
+        text-align: center;
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        margin: 25px 10px 10px;
+        color: #000;
+        max-width: 90%;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+        padding: 20px;
+        width: 100%;
+        max-width: 1100px;
+        box-sizing: border-box;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.2s ease;
+        display: block;
+    }
+
+    .card:hover {
+        transform: scale(1.03);
+    }
+
+    .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+    .song-title {
+        font-size: 1.05rem;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #000;
+    }
+
+    .phrase {
+        margin-top: 5px;
+        font-size: 0.9rem;
+        font-weight: bold;
+        color: #333;
+        line-height: 1.3;
+    }
+
+    @media (max-width: 420px) {
+        .card img {
+            height: 150px;
+        }
+        .song-title {
+            font-size: 1rem;
+        }
+        .phrase {
+            font-size: 0.85rem;
+        }
+    }
+
+    /* ⭐ Botón 3D profesional */
+    .btn-siguiente {
+        margin: 15px 0 40px;
+        padding: 14px 38px;
+        font-family: 'Fraunces', serif;
+        font-size: 1.25rem;
+        letter-spacing: 1px;
+
+        background: #ffffff;
+        color: #000;
+        border: 2px solid #e2e2e2;
+        border-radius: 10px;
+
+        text-decoration: none;
+        display: inline-block;
+        cursor: pointer;
+
+        /* ⭐ Sombra 3D */
+        box-shadow: 0px 6px 0px #bfbfbf;
+
+        transition: 0.15s ease-in-out;
+    }
+
+    .btn-siguiente:active {
+        transform: translateY(6px);
+        box-shadow: 0px 0px 0px #bfbfbf;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>la música es mejor cuando estoy amándote</h1>
+
+<div class="container">
+
+    <a href="https://open.spotify.com/intl-es/track/0mt49a0PLxlLvOeM6tKXBF?si=44d78106095e4060" target="_blank" class="card">
+        <img src="callejeros.jpg">
+        <div class="song-title">Más Allá – Callejeros</div>
+        <p class="phrase">“ni un momento ni la eternidad, esto va más allá”</p>
+    </a>
+
+    <a href="https://open.spotify.com/track/0uFRDicafe9Gto0v2pk3kT?si=HAWb3KBhTqWoUvz9Xxisng" target="_blank" class="card">
+        <img src="dillomjpg.jpg">
+        <div class="song-title">Cirugía – Dillom</div>
+        <p class="phrase">“vos sos mi santa por vos peregrinaría”</p>
+    </a>
+
+    <a href="https://open.spotify.com/track/30OBTRWGLs5s3fZ9928i2r?si=HR457GBhSc6XS9CHD3xBeA" target="_blank" class="card">
+        <img src="jaime.jpg">
+        <div class="song-title">Amándote – Jaime Roos</div>
+        <p class="phrase">“algún día me voy a morir amándote”</p>
+    </a>
+
+    <a href="https://open.spotify.com/track/2gxI4c72YWxgVO32PrL9bZ?si=GvpmUSkSRdS7QjQLi_ESrw" target="_blank" class="card">
+        <img src="sabes.jpeg">
+        <div class="song-title">Sabes – Los del Fuego</div>
+        <p class="phrase">“encendiste la luz, me llenaste de fe”</p>
+    </a>
+
+    <a href="https://open.spotify.com/track/67Q93kXygxCskeQiIP0V0j?si=LktkpRwvR8a8kBT4y33Y3Q" target="_blank" class="card">
+        <img src="ciro.jpg">
+        <div class="song-title">Me gusta – Ciro y los Persas</div>
+        <p class="phrase">“vos para mi, yo para vos<br>puedo sentir una energía tan intensa entre los dos”</p>
+    </a>
+
+    <a href="https://open.spotify.com/track/6rTapSgItIHq9XKcwvUdq4?si=7A2LjI-zTwGbzdit-ZUkdQ" target="_blank" class="card">
+        <img src="ay.jpeg">
+        <div class="song-title">Ay Cucu – Martín Quiroga</div>
+        <p class="phrase">“si yo tuviera una nena como tú, seguro me casaría”</p>
+    </a>
+
+    <a href="https://open.spotify.com/track/7JvKnVhM6qksNREXInCsXo?si=o5wOpiG8RpO0FTpaIlRJow" target="_blank" class="card">
+        <img src="viejas.jpg">
+        <div class="song-title">Me gustás mucho – Viejas Locas</div>
+        <p class="phrase">“es que me gustás mucho nena”</p>
+    </a>
+
+    <a href="https://open.spotify.com/track/67JZpFR2nwuoPDIHaTROAN?si=yZJCqnuARvOO7dIK4R6u6g" target="_blank" class="card">
+        <img src="capaz.jpeg">
+        <div class="song-title">Capaz de Tudo – grupo revelação</div>
+        <p class="phrase">
+        “Me ama vou te amar pra toda a vida”<br>
+        “Eu vejo em teu olhar o medo de dizer<br>
+        Que quer ser a mulher da minha vida”
+        </p>
+    </a>
+
+    <a href="https://open.spotify.com/track/6QCTo3BaEdkEp0BbbNCVIt?si=by4GldvJRWePsVzyQeC3vw" target="_blank" class="card">
+        <img src="carencia.jpg">
+        <div class="song-title">Carencia de Cordura - Milo J</div>
+        <p class="phrase">“me cambiaste el mundo con una sonrisa”</p>
+    </a>
+
+</div>
+
+<!-- ⭐ BOTÓN SIGUIENTE -->
+<a href="lugares.html" class="btn-siguiente">Siguiente</a>
+
+</body>
+</html>
